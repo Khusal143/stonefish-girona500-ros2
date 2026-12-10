@@ -7,13 +7,14 @@ import time
 import tty
 
 import rclpy
+from nav_msgs.msg import Odometry
 from rclpy.node import Node
 from std_msgs.msg import Float64MultiArray
 
 TOPIC = "/girona500/controller/thruster_setpoints"
+ODOM_TOPIC = "/girona500/odometry"
 PUBLISH_RATE_HZ = 20.0
 HOLD_TIMEOUT = 0.65   # Set to None for latching cruise-control mode
-HEAVE_SIGN = 1.0      # Flip to -1.0 if Q (ascend) and E (dive) act inverted
 
 HELP_TEXT = """
 Quadpod ROV 6-DOF (6-Thruster) Teleop  ->  {topic}
@@ -23,6 +24,7 @@ Quadpod ROV 6-DOF (6-Thruster) Teleop  ->  {topic}
     A / D  : Sway Left / Right        J / L  : Yaw Left / Right
     Q / E  : Heave Ascend / Dive      U / O  : Roll Left / Right
 
+  V         : Flip Q/E vertical direction live
   + (=) / - : Adjust thrust scale (0.1 to 1.0)
   Space / X : Stop all thrusters
   Ctrl+C    : Zero thrusters and quit
@@ -36,9 +38,9 @@ def signed_sqrt(force: float) -> float:
     return math.copysign(math.sqrt(abs(clamped)), clamped)
 
 
-def mix_6dof(surge, sway, heave, roll, pitch, yaw):
+def mix_6dof(surge, sway, heave, roll, pitch, yaw, heave_sign=1.0):
     """Map 6-DOF wrench to [SurgeP, SurgeS, Sway, HeaveBowP, HeaveBowS, HeaveStern]."""
-    h = heave * HEAVE_SIGN
+    h = heave * heave_sign
     f_surge_p = surge + yaw
     f_surge_s = surge - yaw
     f_sway = sway
@@ -55,9 +57,23 @@ class Quadpod6DofTeleop(Node):
     def __init__(self):
         super().__init__("quadpod_6dof_teleop")
         self.pub = self.create_publisher(Float64MultiArray, TOPIC, 10)
-        self.speed = 0.6
+        self.create_subscription(Odometry, ODOM_TOPIC, self.odom_cb, 10)
+        self.speed = 0.7
+        self.heave_sign = 1.0
+        self.depth = None
+        self.roll_deg = 0.0
+        self.pitch_deg = 0.0
         self.setpoints = [0.0] * 6
         self.last_cmd_time = time.monotonic()
+
+    def odom_cb(self, msg: Odometry):
+        self.depth = msg.pose.pose.position.z
+        q = msg.pose.pose.orientation
+        sinr = 2.0 * (q.w * q.x + q.y * q.z)
+        cosr = 1.0 - 2.0 * (q.x * q.x + q.y * q.y)
+        sinp = max(-1.0, min(1.0, 2.0 * (q.w * q.y - q.z * q.x)))
+        self.roll_deg = math.degrees(math.atan2(sinr, cosr))
+        self.pitch_deg = math.degrees(math.asin(sinp))
 
     def publish_setpoints(self, values=None):
         if values is not None:
@@ -71,23 +87,25 @@ class Quadpod6DofTeleop(Node):
         s = self.speed
 
         dof_map = {
-            "w": ( s, 0, 0, 0, 0, 0),  # Surge forward
-            "s": (-s, 0, 0, 0, 0, 0),  # Surge backward
-            "a": (0, -s, 0, 0, 0, 0),  # Sway left (port)
-            "d": (0,  s, 0, 0, 0, 0),  # Sway right (starboard)
-            "q": (0, 0, -s, 0, 0, 0),  # Heave ascend (-Z)
-            "e": (0, 0,  s, 0, 0, 0),  # Heave dive (+Z)
-            "u": (0, 0, 0, -s, 0, 0),  # Roll left
-            "o": (0, 0, 0,  s, 0, 0),  # Roll right
-            "i": (0, 0, 0, 0,  s, 0),  # Pitch nose up
-            "k": (0, 0, 0, 0, -s, 0),  # Pitch nose down
-            "j": (0, 0, 0, 0, 0, -s),  # Yaw left (CCW)
-            "l": (0, 0, 0, 0, 0,  s),  # Yaw right (CW)
+            "w": ( s, 0, 0, 0, 0, 0),
+            "s": (-s, 0, 0, 0, 0, 0),
+            "a": (0, -s, 0, 0, 0, 0),
+            "d": (0,  s, 0, 0, 0, 0),
+            "q": (0, 0, -s, 0, 0, 0),
+            "e": (0, 0,  s, 0, 0, 0),
+            "u": (0, 0, 0, -s, 0, 0),
+            "o": (0, 0, 0,  s, 0, 0),
+            "i": (0, 0, 0, 0,  s, 0),
+            "k": (0, 0, 0, 0, -s, 0),
+            "j": (0, 0, 0, 0, 0, -s),
+            "l": (0, 0, 0, 0, 0,  s),
         }
 
         if key in dof_map:
-            self.setpoints = mix_6dof(*dof_map[key])
+            self.setpoints = mix_6dof(*dof_map[key], heave_sign=self.heave_sign)
             self.last_cmd_time = time.monotonic()
+        elif key == "v":
+            self.heave_sign *= -1.0
         elif key in (" ", "x"):
             self.setpoints = [0.0] * 6
             self.last_cmd_time = time.monotonic()
@@ -97,11 +115,10 @@ class Quadpod6DofTeleop(Node):
             self.speed = max(0.1, round(self.speed - 0.1, 2))
 
     def print_status(self):
-        sp, ss, sw, bp, bs, st = self.setpoints
+        d_str = f"{self.depth:5.2f}m" if self.depth is not None else "  --- "
         sys.stdout.write(
-            f"\rSpd:{self.speed:.1f} | "
-            f"SP:{sp:+.2f} SS:{ss:+.2f} SW:{sw:+.2f} | "
-            f"BP:{bp:+.2f} BS:{bs:+.2f} ST:{st:+.2f}   "
+            f"\rDepth:{d_str} | Roll:{self.roll_deg:+5.1f}° Pitch:{self.pitch_deg:+5.1f}° | "
+            f"Spd:{self.speed:.1f} HSign:{self.heave_sign:+.0f}   "
         )
         sys.stdout.flush()
 
