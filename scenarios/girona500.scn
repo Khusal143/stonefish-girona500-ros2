@@ -9,21 +9,21 @@
     </environment>
 
     <materials>
-        <material name="Neutral" density="1000.0" restitution="0.5"/>
-        <material name="HullFoam" density="900.0" restitution="0.3"/>
-        <material name="HullBattery" density="1200.0" restitution="0.3"/>
+        <material name="Neutral" density="1025.0" restitution="0.5"/>
+        <material name="HullTop" density="985.0" restitution="0.3"/>
+        <material name="HullBottom" density="1065.0" restitution="0.3"/>
         <material name="Rock" density="3000.0" restitution="0.8"/>
         <friction_table>
             <friction material1="Neutral" material2="Rock" static="0.5" dynamic="0.2"/>
-            <friction material1="HullFoam" material2="Rock" static="0.5" dynamic="0.2"/>
-            <friction material1="HullBattery" material2="Rock" static="0.5" dynamic="0.2"/>
+            <friction material1="HullTop" material2="Rock" static="0.5" dynamic="0.2"/>
+            <friction material1="HullBottom" material2="Rock" static="0.5" dynamic="0.2"/>
         </friction_table>
     </materials>
 
     <looks>
         <look name="Sand" rgb="0.72 0.66 0.52" roughness="0.8"/>
         <look name="Yellow" rgb="1.0 0.9 0.0" roughness="0.3"/>
-        <look name="Gray" gray="0.3" roughness="0.4" metalness="0.5"/>
+        <look name="Gray" gray="0.35" roughness="0.4" metalness="0.5"/>
         <look name="Black" gray="0.05" roughness="0.2"/>
     </looks>
 
@@ -35,56 +35,129 @@
 
     <robot name="girona500" fixed="false" self_collisions="false">
         <base_link name="Vehicle" type="compound" physics="submerged">
-            <external_part name="HullBottom" type="model" physics="submerged" buoyant="true">
+            <!-- 4 Yellow Buoyancy Pipes (Quadpod 2 Top + 2 Bottom) -->
+            <external_part name="HullTopPort" type="model" physics="submerged" buoyant="true">
                 <physical>
                     <mesh filename="hull_hydro.obj" scale="1.0"/>
                     <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
                 </physical>
-                <material name="HullBattery"/>
+                <material name="HullTop"/>
                 <look name="Yellow"/>
-                <compound_transform rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="0.0 -0.48 -0.60"/>
             </external_part>
 
-            <external_part name="HullPort" type="model" physics="submerged" buoyant="true">
+            <external_part name="HullTopStarboard" type="model" physics="submerged" buoyant="true">
                 <physical>
                     <mesh filename="hull_hydro.obj" scale="1.0"/>
                     <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
                 </physical>
-                <material name="HullFoam"/>
+                <material name="HullTop"/>
                 <look name="Yellow"/>
-                <compound_transform rpy="0.0 0.0 0.0" xyz="0.0 -0.35 -0.7"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="0.0 0.48 -0.60"/>
             </external_part>
 
-            <external_part name="HullStarboard" type="model" physics="submerged" buoyant="true">
+            <external_part name="HullBottomPort" type="model" physics="submerged" buoyant="true">
                 <physical>
                     <mesh filename="hull_hydro.obj" scale="1.0"/>
                     <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
                 </physical>
-                <material name="HullFoam"/>
+                <material name="HullBottom"/>
                 <look name="Yellow"/>
-                <compound_transform rpy="0.0 0.0 0.0" xyz="0.0 0.35 -0.7"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="0.0 -0.48 0.00"/>
             </external_part>
 
-            <external_part name="VBarStern" type="model" physics="submerged" buoyant="true">
+            <external_part name="HullBottomStarboard" type="model" physics="submerged" buoyant="true">
                 <physical>
-                    <mesh filename="vbar_hydro.obj" scale="1.0"/>
+                    <mesh filename="hull_hydro.obj" scale="1.0"/>
                     <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
                 </physical>
+                <material name="HullBottom"/>
+                <look name="Yellow"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="0.0 0.48 0.00"/>
+            </external_part>
+
+            <!-- Quadpod Structural Frame (Bow & Stern Portals + Outriggers) -->
+            <external_part name="FrameBowTop" type="box" physics="submerged" buoyant="true">
+                <dimensions xyz="0.06 0.96 0.06"/>
+                <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
                 <material name="Neutral"/>
                 <look name="Gray"/>
-                <compound_transform rpy="0.0 0.0 0.0" xyz="-0.25 0.0 -0.15"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="0.38 0.0 -0.60"/>
             </external_part>
 
-            <external_part name="VBarBow" type="model" physics="submerged" buoyant="true">
-                <physical>
-                    <mesh filename="vbar_hydro.obj" scale="1.0"/>
-                    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
-                </physical>
+            <external_part name="FrameBowBottom" type="box" physics="submerged" buoyant="true">
+                <dimensions xyz="0.06 0.96 0.06"/>
+                <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
                 <material name="Neutral"/>
                 <look name="Gray"/>
-                <compound_transform rpy="0.0 0.0 0.0" xyz="0.30 0.0 -0.15"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="0.38 0.0 0.00"/>
             </external_part>
 
+            <external_part name="FrameBowPort" type="box" physics="submerged" buoyant="true">
+                <dimensions xyz="0.06 0.06 0.60"/>
+                <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                <material name="Neutral"/>
+                <look name="Gray"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="0.38 -0.48 -0.30"/>
+            </external_part>
+
+            <external_part name="FrameBowStarboard" type="box" physics="submerged" buoyant="true">
+                <dimensions xyz="0.06 0.06 0.60"/>
+                <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                <material name="Neutral"/>
+                <look name="Gray"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="0.38 0.48 -0.30"/>
+            </external_part>
+
+            <external_part name="FrameSternTop" type="box" physics="submerged" buoyant="true">
+                <dimensions xyz="0.06 0.96 0.06"/>
+                <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                <material name="Neutral"/>
+                <look name="Gray"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="-0.38 0.0 -0.60"/>
+            </external_part>
+
+            <external_part name="FrameSternBottom" type="box" physics="submerged" buoyant="true">
+                <dimensions xyz="0.06 0.96 0.06"/>
+                <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                <material name="Neutral"/>
+                <look name="Gray"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="-0.38 0.0 0.00"/>
+            </external_part>
+
+            <external_part name="FrameSternPort" type="box" physics="submerged" buoyant="true">
+                <dimensions xyz="0.06 0.06 0.60"/>
+                <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                <material name="Neutral"/>
+                <look name="Gray"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="-0.38 -0.48 -0.30"/>
+            </external_part>
+
+            <external_part name="FrameSternStarboard" type="box" physics="submerged" buoyant="true">
+                <dimensions xyz="0.06 0.06 0.60"/>
+                <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                <material name="Neutral"/>
+                <look name="Gray"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="-0.38 0.48 -0.30"/>
+            </external_part>
+
+            <external_part name="OutriggerBowPort" type="box" physics="submerged" buoyant="true">
+                <dimensions xyz="0.06 0.28 0.06"/>
+                <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                <material name="Neutral"/>
+                <look name="Gray"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="0.38 -0.62 -0.30"/>
+            </external_part>
+
+            <external_part name="OutriggerBowStarboard" type="box" physics="submerged" buoyant="true">
+                <dimensions xyz="0.06 0.28 0.06"/>
+                <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                <material name="Neutral"/>
+                <look name="Gray"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="0.38 0.62 -0.30"/>
+            </external_part>
+
+            <!-- 6 Thruster Ducts (All Unobstructed) -->
             <external_part name="DuctSurgePort" type="model" physics="submerged" buoyant="true">
                 <physical>
                     <mesh filename="duct_hydro.obj" scale="1.0"/>
@@ -92,7 +165,7 @@
                 </physical>
                 <material name="Neutral"/>
                 <look name="Black"/>
-                <compound_transform rpy="0.0 0.0 0.0" xyz="-0.2807 -0.2587 -0.38"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="-0.55 -0.20 -0.30"/>
             </external_part>
 
             <external_part name="DuctSurgeStarboard" type="model" physics="submerged" buoyant="true">
@@ -102,7 +175,37 @@
                 </physical>
                 <material name="Neutral"/>
                 <look name="Black"/>
-                <compound_transform rpy="0.0 0.0 0.0" xyz="-0.2807 0.2587 -0.38"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="-0.55 0.20 -0.30"/>
+            </external_part>
+
+            <external_part name="DuctSway" type="model" physics="submerged" buoyant="true">
+                <physical>
+                    <mesh filename="duct_hydro.obj" scale="1.0"/>
+                    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                </physical>
+                <material name="Neutral"/>
+                <look name="Black"/>
+                <compound_transform rpy="0.0 0.0 1.5708" xyz="0.0 0.0 -0.30"/>
+            </external_part>
+
+            <external_part name="DuctHeaveBowPort" type="model" physics="submerged" buoyant="true">
+                <physical>
+                    <mesh filename="duct_hydro.obj" scale="1.0"/>
+                    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                </physical>
+                <material name="Neutral"/>
+                <look name="Black"/>
+                <compound_transform rpy="0.0 -1.5708 0.0" xyz="0.38 -0.76 -0.30"/>
+            </external_part>
+
+            <external_part name="DuctHeaveBowStarboard" type="model" physics="submerged" buoyant="true">
+                <physical>
+                    <mesh filename="duct_hydro.obj" scale="1.0"/>
+                    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                </physical>
+                <material name="Neutral"/>
+                <look name="Black"/>
+                <compound_transform rpy="0.0 -1.5708 0.0" xyz="0.38 0.76 -0.30"/>
             </external_part>
 
             <external_part name="DuctHeaveStern" type="model" physics="submerged" buoyant="true">
@@ -112,24 +215,14 @@
                 </physical>
                 <material name="Neutral"/>
                 <look name="Black"/>
-                <compound_transform rpy="0.0 -1.5708 0.0" xyz="-0.5337 0.0 -0.6747"/>
-            </external_part>
-
-            <external_part name="DuctHeaveBow" type="model" physics="submerged" buoyant="true">
-                <physical>
-                    <mesh filename="duct_hydro.obj" scale="1.0"/>
-                    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
-                </physical>
-                <material name="Neutral"/>
-                <look name="Black"/>
-                <compound_transform rpy="0.0 -1.5708 0.0" xyz="0.5837 0.0 -0.6747"/>
+                <compound_transform rpy="0.0 -1.5708 0.0" xyz="-0.38 0.0 -0.60"/>
             </external_part>
         </base_link>
 
-        <!-- Index 0: Horizontal Left (Surge Port) -->
+        <!-- Index 0: Horizontal Surge Port -->
         <actuator name="ThrusterSurgePort" type="thruster">
             <link name="Vehicle"/>
-            <origin xyz="-0.2807 -0.2587 -0.38" rpy="0.0 0.0 0.0"/>
+            <origin xyz="-0.55 -0.20 -0.30" rpy="0.0 0.0 0.0"/>
             <specs max_setpoint="100.0" inverted_setpoint="false" normalized_setpoint="true"/>
             <propeller diameter="0.18" right="true">
                 <mesh filename="propeller.obj" scale="1.0"/>
@@ -139,14 +232,14 @@
             </propeller>
             <rotor_dynamics type="zero_order"/>
             <thrust_model type="quadratic">
-                <thrust_coeff forward="0.005" reverse="0.005"/>
+                <thrust_coeff forward="0.012" reverse="0.012"/>
             </thrust_model>
         </actuator>
 
-        <!-- Index 1: Horizontal Right (Surge Starboard) -->
+        <!-- Index 1: Horizontal Surge Starboard -->
         <actuator name="ThrusterSurgeStarboard" type="thruster">
             <link name="Vehicle"/>
-            <origin xyz="-0.2807 0.2587 -0.38" rpy="0.0 0.0 0.0"/>
+            <origin xyz="-0.55 0.20 -0.30" rpy="0.0 0.0 0.0"/>
             <specs max_setpoint="100.0" inverted_setpoint="false" normalized_setpoint="true"/>
             <propeller diameter="0.18" right="false">
                 <mesh filename="propeller.obj" scale="1.0"/>
@@ -156,14 +249,14 @@
             </propeller>
             <rotor_dynamics type="zero_order"/>
             <thrust_model type="quadratic">
-                <thrust_coeff forward="0.005" reverse="0.005"/>
+                <thrust_coeff forward="0.012" reverse="0.012"/>
             </thrust_model>
         </actuator>
 
-        <!-- Index 2: Vertical Stern (Heave Stern) -->
-        <actuator name="ThrusterHeaveStern" type="thruster">
+        <!-- Index 2: Horizontal Sway Center -->
+        <actuator name="ThrusterSway" type="thruster">
             <link name="Vehicle"/>
-            <origin xyz="-0.5337 0.0 -0.6747" rpy="0.0 -1.5708 0.0"/>
+            <origin xyz="0.0 0.0 -0.30" rpy="0.0 0.0 1.5708"/>
             <specs max_setpoint="100.0" inverted_setpoint="false" normalized_setpoint="true"/>
             <propeller diameter="0.18" right="true">
                 <mesh filename="propeller.obj" scale="1.0"/>
@@ -173,14 +266,31 @@
             </propeller>
             <rotor_dynamics type="zero_order"/>
             <thrust_model type="quadratic">
-                <thrust_coeff forward="0.005" reverse="0.005"/>
+                <thrust_coeff forward="0.012" reverse="0.012"/>
             </thrust_model>
         </actuator>
 
-        <!-- Index 3: Vertical Bow (Heave Bow) -->
-        <actuator name="ThrusterHeaveBow" type="thruster">
+        <!-- Index 3: Vertical Heave Bow-Port -->
+        <actuator name="ThrusterHeaveBowPort" type="thruster">
             <link name="Vehicle"/>
-            <origin xyz="0.5837 0.0 -0.6747" rpy="0.0 -1.5708 0.0"/>
+            <origin xyz="0.38 -0.76 -0.30" rpy="0.0 -1.5708 0.0"/>
+            <specs max_setpoint="100.0" inverted_setpoint="false" normalized_setpoint="true"/>
+            <propeller diameter="0.18" right="true">
+                <mesh filename="propeller.obj" scale="1.0"/>
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+                <material name="Neutral"/>
+                <look name="Black"/>
+            </propeller>
+            <rotor_dynamics type="zero_order"/>
+            <thrust_model type="quadratic">
+                <thrust_coeff forward="0.012" reverse="0.012"/>
+            </thrust_model>
+        </actuator>
+
+        <!-- Index 4: Vertical Heave Bow-Starboard -->
+        <actuator name="ThrusterHeaveBowStarboard" type="thruster">
+            <link name="Vehicle"/>
+            <origin xyz="0.38 0.76 -0.30" rpy="0.0 -1.5708 0.0"/>
             <specs max_setpoint="100.0" inverted_setpoint="false" normalized_setpoint="true"/>
             <propeller diameter="0.18" right="false">
                 <mesh filename="propeller.obj" scale="1.0"/>
@@ -190,11 +300,28 @@
             </propeller>
             <rotor_dynamics type="zero_order"/>
             <thrust_model type="quadratic">
-                <thrust_coeff forward="0.005" reverse="0.005"/>
+                <thrust_coeff forward="0.012" reverse="0.012"/>
             </thrust_model>
         </actuator>
 
-        <sensor name="odometry" type="odometry" rate="10.0">
+        <!-- Index 5: Vertical Heave Stern -->
+        <actuator name="ThrusterHeaveStern" type="thruster">
+            <link name="Vehicle"/>
+            <origin xyz="-0.38 0.0 -0.60" rpy="0.0 -1.5708 0.0"/>
+            <specs max_setpoint="100.0" inverted_setpoint="false" normalized_setpoint="true"/>
+            <propeller diameter="0.18" right="true">
+                <mesh filename="propeller.obj" scale="1.0"/>
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+                <material name="Neutral"/>
+                <look name="Black"/>
+            </propeller>
+            <rotor_dynamics type="zero_order"/>
+            <thrust_model type="quadratic">
+                <thrust_coeff forward="0.012" reverse="0.012"/>
+            </thrust_model>
+        </actuator>
+
+        <sensor name="odometry" type="odometry" rate="20.0">
             <link name="Vehicle"/>
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
             <ros_publisher topic="/girona500/odometry"/>
