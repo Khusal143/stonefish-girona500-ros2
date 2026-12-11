@@ -34,6 +34,20 @@
         <world_transform xyz="0.0 0.0 10.0" rpy="0.0 0.0 0.0"/>
     </static>
 
+    <static name="TargetPillar" type="cylinder">
+        <dimensions radius="0.4" height="5.0"/>
+        <material name="Rock"/>
+        <look name="Gray"/>
+        <world_transform xyz="5.0 0.0 5.0" rpy="0.0 0.0 0.0"/>
+    </static>
+
+    <static name="TargetCrate" type="box">
+        <dimensions xyz="1.2 1.2 1.2"/>
+        <material name="Rock"/>
+        <look name="Yellow"/>
+        <world_transform xyz="4.2 -1.8 3.2" rpy="0.0 0.0 0.4"/>
+    </static>
+
     <robot name="girona500" fixed="false" self_collisions="false">
         <base_link name="Vehicle" type="compound" physics="submerged">
             <!-- 2 Large Upper Buoyancy Pipes (scale 1.15, buoyant foam) -->
@@ -327,6 +341,23 @@
             <link name="Vehicle"/>
             <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
             <ros_publisher topic="/girona500/odometry"/>
+        </sensor>
+
+        <sensor name="front_camera" type="camera" rate="15.0">
+            <link name="Vehicle"/>
+            <origin xyz="0.44 0.0 -0.45" rpy="1.5708 0.0 1.5708"/>
+            <specs resolution_x="640" resolution_y="480" horizontal_fov="70.0"/>
+            <ros_publisher topic="/girona500/camera"/>
+        </sensor>
+
+        <sensor name="front_sonar" type="fls" rate="10.0">
+            <link name="Vehicle"/>
+            <origin xyz="0.44 0.0 -0.15" rpy="1.309 0.0 1.5708"/>
+            <specs beams="256" bins="500" horizontal_fov="120.0" vertical_fov="30.0"/>
+            <settings range_min="0.5" range_max="15.0" gain="1.1"/>
+            <noise multiplicative="0.02" additive="0.03"/>
+            <display colormap="hot"/>
+            <ros_publisher topic="/girona500/fls"/>
         </sensor>
 
         <ros_subscriber thrusters="/girona500/controller/thruster_setpoints"/>
