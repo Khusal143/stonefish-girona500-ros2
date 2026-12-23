@@ -1,0 +1,520 @@
+<?xml version="1.0"?>
+<scenario>
+    <environment>
+        <ned latitude="41.7777" longitude="3.0333"/>
+        <ocean/>
+        <atmosphere>
+            <!-- Low sun angle keeps the maze dim so ROV headlights stand out clearly -->
+            <sun azimuth="45.0" elevation="18.0"/>
+        </atmosphere>
+    </environment>
+
+    <materials>
+        <material name="Neutral" density="1000.0" restitution="0.5"/>
+        <material name="HullTop" density="820.0" restitution="0.3"/>
+        <material name="HullBottom" density="2240.0" restitution="0.3"/>
+        <material name="Rock" density="3000.0" restitution="0.8"/>
+        <friction_table>
+            <friction material1="Neutral" material2="Rock" static="0.5" dynamic="0.2"/>
+            <friction material1="HullTop" material2="Rock" static="0.5" dynamic="0.2"/>
+            <friction material1="HullBottom" material2="Rock" static="0.5" dynamic="0.2"/>
+        </friction_table>
+    </materials>
+
+    <looks>
+        <look name="Sand" rgb="0.55 0.50 0.40" roughness="0.9"/>
+        <look name="Road" rgb="0.12 0.14 0.16" roughness="0.8"/>
+        <look name="Wall" rgb="0.28 0.34 0.38" roughness="0.7"/>
+        <look name="Yellow" rgb="1.0 0.9 0.0" roughness="0.3"/>
+        <look name="Ballast" rgb="0.85 0.65 0.0" roughness="0.4" metalness="0.3"/>
+        <look name="Gray" gray="0.35" roughness="0.4" metalness="0.5"/>
+        <look name="Black" gray="0.05" roughness="0.2"/>
+        <look name="Orange" rgb="1.0 0.35 0.05" roughness="0.3"/>
+        <look name="Cyan" rgb="0.05 0.85 0.95" roughness="0.3"/>
+    </looks>
+
+    <!-- Seabed at z = 10.0 m -->
+    <static name="Seabed" type="plane">
+        <material name="Rock"/>
+        <look name="Sand"/>
+        <world_transform xyz="0.0 0.0 10.0" rpy="0.0 0.0 0.0"/>
+    </static>
+
+    <!-- ==================== CLOSED MAZE OUTER WALLS ==================== -->
+    <static name="WallOuterNorth" type="box">
+        <dimensions xyz="31.6 0.6 5.0"/>
+        <material name="Rock"/>
+        <look name="Wall"/>
+        <world_transform xyz="12.0 -3.5 7.5" rpy="0.0 0.0 0.0"/>
+    </static>
+
+    <static name="WallOuterSouth" type="box">
+        <dimensions xyz="31.6 0.6 5.0"/>
+        <material name="Rock"/>
+        <look name="Wall"/>
+        <world_transform xyz="12.0 21.5 7.5" rpy="0.0 0.0 0.0"/>
+    </static>
+
+    <static name="WallOuterWest" type="box">
+        <dimensions xyz="0.6 25.0 5.0"/>
+        <material name="Rock"/>
+        <look name="Wall"/>
+        <world_transform xyz="-3.5 9.0 7.5" rpy="0.0 0.0 0.0"/>
+    </static>
+
+    <static name="WallOuterEast" type="box">
+        <dimensions xyz="0.6 25.0 5.0"/>
+        <material name="Rock"/>
+        <look name="Wall"/>
+        <world_transform xyz="27.5 9.0 7.5" rpy="0.0 0.0 0.0"/>
+    </static>
+
+    <!-- ==================== INNER S-MAZE CORRIDOR WALLS ==================== -->
+    <static name="MazeWall1" type="box">
+        <dimensions xyz="17.0 0.6 5.0"/>
+        <material name="Rock"/>
+        <look name="Wall"/>
+        <world_transform xyz="12.0 4.0 7.5" rpy="0.0 0.0 0.0"/>
+    </static>
+
+    <static name="MazeWall2" type="box">
+        <dimensions xyz="0.6 10.5 5.0"/>
+        <material name="Rock"/>
+        <look name="Wall"/>
+        <world_transform xyz="3.5 9.25 7.5" rpy="0.0 0.0 0.0"/>
+    </static>
+
+    <static name="MazeWall3" type="box">
+        <dimensions xyz="14.7 0.6 5.0"/>
+        <material name="Rock"/>
+        <look name="Wall"/>
+        <world_transform xyz="19.85 14.5 7.5" rpy="0.0 0.0 0.0"/>
+    </static>
+
+    <!-- ==================== CLOSED-LOOP SEABED ROAD ==================== -->
+    <static name="RoadLeg1" type="box">
+        <dimensions xyz="26.0 2.6 0.10"/>
+        <material name="Rock"/>
+        <look name="Road"/>
+        <world_transform xyz="12.0 0.0 9.95" rpy="0.0 0.0 0.0"/>
+    </static>
+
+    <static name="RoadTurn1" type="box">
+        <dimensions xyz="2.6 11.0 0.10"/>
+        <material name="Rock"/>
+        <look name="Road"/>
+        <world_transform xyz="24.0 4.5 9.95" rpy="0.0 0.0 0.0"/>
+    </static>
+
+    <static name="RoadLeg2" type="box">
+        <dimensions xyz="18.0 2.6 0.10"/>
+        <material name="Rock"/>
+        <look name="Road"/>
+        <world_transform xyz="16.0 9.0 9.95" rpy="0.0 0.0 0.0"/>
+    </static>
+
+    <static name="RoadTurn2" type="box">
+        <dimensions xyz="2.6 11.0 0.10"/>
+        <material name="Rock"/>
+        <look name="Road"/>
+        <world_transform xyz="8.0 13.5 9.95" rpy="0.0 0.0 0.0"/>
+    </static>
+
+    <static name="RoadLeg3" type="box">
+        <dimensions xyz="10.0 2.6 0.10"/>
+        <material name="Rock"/>
+        <look name="Road"/>
+        <world_transform xyz="4.0 18.0 9.95" rpy="0.0 0.0 0.0"/>
+    </static>
+
+    <static name="RoadReturn" type="box">
+        <dimensions xyz="2.6 20.0 0.10"/>
+        <material name="Rock"/>
+        <look name="Road"/>
+        <world_transform xyz="0.0 9.0 9.95" rpy="0.0 0.0 0.0"/>
+    </static>
+
+    <!-- ==================== SONAR & CAMERA TARGET OBJECTS ==================== -->
+    <!-- Leg 1 obstacles (first pillar visible right ahead of spawn) -->
+    <static name="SonarPillar1" type="cylinder">
+        <dimensions radius="0.55" height="4.5"/>
+        <material name="Rock"/>
+        <look name="Cyan"/>
+        <world_transform xyz="6.5 -1.3 7.75" rpy="0.0 0.0 0.0"/>
+    </static>
+
+    <static name="SonarCrate1" type="box">
+        <dimensions xyz="1.3 1.3 2.0"/>
+        <material name="Rock"/>
+        <look name="Orange"/>
+        <world_transform xyz="13.5 1.4 9.0" rpy="0.0 0.0 0.35"/>
+    </static>
+
+    <static name="SonarBuoy1" type="sphere">
+        <dimensions radius="0.70"/>
+        <material name="Rock"/>
+        <look name="Yellow"/>
+        <world_transform xyz="20.0 -0.9 7.5" rpy="0.0 0.0 0.0"/>
+    </static>
+
+    <!-- Turn 1 & Leg 2 obstacles -->
+    <static name="SonarPillar2" type="cylinder">
+        <dimensions radius="0.60" height="4.5"/>
+        <material name="Rock"/>
+        <look name="Cyan"/>
+        <world_transform xyz="24.0 4.5 7.75" rpy="0.0 0.0 0.0"/>
+    </static>
+
+    <static name="SonarCrate2" type="box">
+        <dimensions xyz="1.4 1.4 2.2"/>
+        <material name="Rock"/>
+        <look name="Orange"/>
+        <world_transform xyz="16.0 7.6 8.9" rpy="0.0 0.0 0.5"/>
+    </static>
+
+    <!-- Turn 2 & Return-leg obstacles -->
+    <static name="SonarBuoy2" type="sphere">
+        <dimensions radius="0.75"/>
+        <material name="Rock"/>
+        <look name="Yellow"/>
+        <world_transform xyz="8.0 13.5 7.5" rpy="0.0 0.0 0.0"/>
+    </static>
+
+    <static name="SonarPillar3" type="cylinder">
+        <dimensions radius="0.55" height="4.5"/>
+        <material name="Rock"/>
+        <look name="Cyan"/>
+        <world_transform xyz="0.0 9.0 7.75" rpy="0.0 0.0 0.0"/>
+    </static>
+
+    <!-- ==================== 6-DOF QUADPOD ROV ==================== -->
+    <robot name="girona500" fixed="false" self_collisions="false">
+        <base_link name="Vehicle" type="compound" physics="submerged">
+            <!-- 2 Large Upper Buoyancy Pipes -->
+            <external_part name="HullTopPort" type="model" physics="submerged" buoyant="true">
+                <physical>
+                    <mesh filename="hull_hydro.obj" scale="1.15"/>
+                    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                </physical>
+                <material name="HullTop"/>
+                <look name="Yellow"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="0.0 -0.48 -0.60"/>
+            </external_part>
+
+            <external_part name="HullTopStarboard" type="model" physics="submerged" buoyant="true">
+                <physical>
+                    <mesh filename="hull_hydro.obj" scale="1.15"/>
+                    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                </physical>
+                <material name="HullTop"/>
+                <look name="Yellow"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="0.0 0.48 -0.60"/>
+            </external_part>
+
+            <!-- 2 Slim Lower Ballast Pipes -->
+            <external_part name="HullBottomPort" type="model" physics="submerged" buoyant="true">
+                <physical>
+                    <mesh filename="hull_hydro.obj" scale="0.60"/>
+                    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                </physical>
+                <material name="HullBottom"/>
+                <look name="Ballast"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="0.0 -0.48 0.00"/>
+            </external_part>
+
+            <external_part name="HullBottomStarboard" type="model" physics="submerged" buoyant="true">
+                <physical>
+                    <mesh filename="hull_hydro.obj" scale="0.60"/>
+                    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                </physical>
+                <material name="HullBottom"/>
+                <look name="Ballast"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="0.0 0.48 0.00"/>
+            </external_part>
+
+            <!-- Structural Frame -->
+            <external_part name="FrameBowTop" type="box" physics="submerged" buoyant="true">
+                <dimensions xyz="0.06 0.96 0.06"/>
+                <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                <material name="Neutral"/>
+                <look name="Gray"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="0.38 0.0 -0.60"/>
+            </external_part>
+
+            <external_part name="FrameBowBottom" type="box" physics="submerged" buoyant="true">
+                <dimensions xyz="0.06 0.96 0.06"/>
+                <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                <material name="Neutral"/>
+                <look name="Gray"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="0.38 0.0 0.00"/>
+            </external_part>
+
+            <external_part name="FrameBowPort" type="box" physics="submerged" buoyant="true">
+                <dimensions xyz="0.06 0.06 0.60"/>
+                <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                <material name="Neutral"/>
+                <look name="Gray"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="0.38 -0.48 -0.30"/>
+            </external_part>
+
+            <external_part name="FrameBowStarboard" type="box" physics="submerged" buoyant="true">
+                <dimensions xyz="0.06 0.06 0.60"/>
+                <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                <material name="Neutral"/>
+                <look name="Gray"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="0.38 0.48 -0.30"/>
+            </external_part>
+
+            <external_part name="FrameSternTop" type="box" physics="submerged" buoyant="true">
+                <dimensions xyz="0.06 0.96 0.06"/>
+                <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                <material name="Neutral"/>
+                <look name="Gray"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="-0.38 0.0 -0.60"/>
+            </external_part>
+
+            <external_part name="FrameSternBottom" type="box" physics="submerged" buoyant="true">
+                <dimensions xyz="0.06 0.96 0.06"/>
+                <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                <material name="Neutral"/>
+                <look name="Gray"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="-0.38 0.0 0.00"/>
+            </external_part>
+
+            <external_part name="FrameSternPort" type="box" physics="submerged" buoyant="true">
+                <dimensions xyz="0.06 0.06 0.60"/>
+                <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                <material name="Neutral"/>
+                <look name="Gray"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="-0.38 -0.48 -0.30"/>
+            </external_part>
+
+            <external_part name="FrameSternStarboard" type="box" physics="submerged" buoyant="true">
+                <dimensions xyz="0.06 0.06 0.60"/>
+                <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                <material name="Neutral"/>
+                <look name="Gray"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="-0.38 0.48 -0.30"/>
+            </external_part>
+
+            <external_part name="OutriggerBowPort" type="box" physics="submerged" buoyant="true">
+                <dimensions xyz="0.06 0.30 0.06"/>
+                <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                <material name="Neutral"/>
+                <look name="Gray"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="0.38 -0.63 -0.35"/>
+            </external_part>
+
+            <external_part name="OutriggerBowStarboard" type="box" physics="submerged" buoyant="true">
+                <dimensions xyz="0.06 0.30 0.06"/>
+                <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                <material name="Neutral"/>
+                <look name="Gray"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="0.38 0.63 -0.35"/>
+            </external_part>
+
+            <!-- 6 Thruster Ducts -->
+            <external_part name="DuctSurgePort" type="model" physics="submerged" buoyant="true">
+                <physical>
+                    <mesh filename="duct_hydro.obj" scale="1.0"/>
+                    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                </physical>
+                <material name="Neutral"/>
+                <look name="Black"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="-0.55 -0.20 -0.40"/>
+            </external_part>
+
+            <external_part name="DuctSurgeStarboard" type="model" physics="submerged" buoyant="true">
+                <physical>
+                    <mesh filename="duct_hydro.obj" scale="1.0"/>
+                    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                </physical>
+                <material name="Neutral"/>
+                <look name="Black"/>
+                <compound_transform rpy="0.0 0.0 0.0" xyz="-0.55 0.20 -0.40"/>
+            </external_part>
+
+            <external_part name="DuctSway" type="model" physics="submerged" buoyant="true">
+                <physical>
+                    <mesh filename="duct_hydro.obj" scale="1.0"/>
+                    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                </physical>
+                <material name="Neutral"/>
+                <look name="Black"/>
+                <compound_transform rpy="0.0 0.0 1.5708" xyz="0.0 0.0 -0.40"/>
+            </external_part>
+
+            <external_part name="DuctHeaveBowPort" type="model" physics="submerged" buoyant="true">
+                <physical>
+                    <mesh filename="duct_hydro.obj" scale="1.0"/>
+                    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                </physical>
+                <material name="Neutral"/>
+                <look name="Black"/>
+                <compound_transform rpy="0.0 -1.5708 0.0" xyz="0.38 -0.78 -0.35"/>
+            </external_part>
+
+            <external_part name="DuctHeaveBowStarboard" type="model" physics="submerged" buoyant="true">
+                <physical>
+                    <mesh filename="duct_hydro.obj" scale="1.0"/>
+                    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                </physical>
+                <material name="Neutral"/>
+                <look name="Black"/>
+                <compound_transform rpy="0.0 -1.5708 0.0" xyz="0.38 0.78 -0.35"/>
+            </external_part>
+
+            <external_part name="DuctHeaveStern" type="model" physics="submerged" buoyant="true">
+                <physical>
+                    <mesh filename="duct_hydro.obj" scale="1.0"/>
+                    <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+                </physical>
+                <material name="Neutral"/>
+                <look name="Black"/>
+                <compound_transform rpy="0.0 -1.5708 0.0" xyz="-0.38 0.0 -0.60"/>
+            </external_part>
+        </base_link>
+
+        <!-- 6 Thrusters -->
+        <actuator name="ThrusterSurgePort" type="thruster">
+            <link name="Vehicle"/>
+            <origin xyz="-0.55 -0.20 -0.40" rpy="0.0 0.0 0.0"/>
+            <specs max_setpoint="120.0" inverted_setpoint="false" normalized_setpoint="true"/>
+            <propeller diameter="0.18" right="true">
+                <mesh filename="propeller.obj" scale="1.0"/>
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+                <material name="Neutral"/>
+                <look name="Black"/>
+            </propeller>
+            <rotor_dynamics type="zero_order"/>
+            <thrust_model type="quadratic">
+                <thrust_coeff forward="0.035" reverse="0.035"/>
+            </thrust_model>
+        </actuator>
+
+        <actuator name="ThrusterSurgeStarboard" type="thruster">
+            <link name="Vehicle"/>
+            <origin xyz="-0.55 0.20 -0.40" rpy="0.0 0.0 0.0"/>
+            <specs max_setpoint="120.0" inverted_setpoint="false" normalized_setpoint="true"/>
+            <propeller diameter="0.18" right="true">
+                <mesh filename="propeller.obj" scale="1.0"/>
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+                <material name="Neutral"/>
+                <look name="Black"/>
+            </propeller>
+            <rotor_dynamics type="zero_order"/>
+            <thrust_model type="quadratic">
+                <thrust_coeff forward="0.035" reverse="0.035"/>
+            </thrust_model>
+        </actuator>
+
+        <actuator name="ThrusterSway" type="thruster">
+            <link name="Vehicle"/>
+            <origin xyz="0.0 0.0 -0.40" rpy="0.0 0.0 1.5708"/>
+            <specs max_setpoint="120.0" inverted_setpoint="false" normalized_setpoint="true"/>
+            <propeller diameter="0.18" right="true">
+                <mesh filename="propeller.obj" scale="1.0"/>
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+                <material name="Neutral"/>
+                <look name="Black"/>
+            </propeller>
+            <rotor_dynamics type="zero_order"/>
+            <thrust_model type="quadratic">
+                <thrust_coeff forward="0.035" reverse="0.035"/>
+            </thrust_model>
+        </actuator>
+
+        <actuator name="ThrusterHeaveBowPort" type="thruster">
+            <link name="Vehicle"/>
+            <origin xyz="0.38 -0.78 -0.35" rpy="0.0 -1.5708 0.0"/>
+            <specs max_setpoint="120.0" inverted_setpoint="false" normalized_setpoint="true"/>
+            <propeller diameter="0.18" right="true">
+                <mesh filename="propeller.obj" scale="1.0"/>
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+                <material name="Neutral"/>
+                <look name="Black"/>
+            </propeller>
+            <rotor_dynamics type="zero_order"/>
+            <thrust_model type="quadratic">
+                <thrust_coeff forward="0.035" reverse="0.035"/>
+            </thrust_model>
+        </actuator>
+
+        <actuator name="ThrusterHeaveBowStarboard" type="thruster">
+            <link name="Vehicle"/>
+            <origin xyz="0.38 0.78 -0.35" rpy="0.0 -1.5708 0.0"/>
+            <specs max_setpoint="120.0" inverted_setpoint="false" normalized_setpoint="true"/>
+            <propeller diameter="0.18" right="true">
+                <mesh filename="propeller.obj" scale="1.0"/>
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+                <material name="Neutral"/>
+                <look name="Black"/>
+            </propeller>
+            <rotor_dynamics type="zero_order"/>
+            <thrust_model type="quadratic">
+                <thrust_coeff forward="0.035" reverse="0.035"/>
+            </thrust_model>
+        </actuator>
+
+        <actuator name="ThrusterHeaveStern" type="thruster">
+            <link name="Vehicle"/>
+            <origin xyz="-0.38 0.0 -0.60" rpy="0.0 -1.5708 0.0"/>
+            <specs max_setpoint="120.0" inverted_setpoint="false" normalized_setpoint="true"/>
+            <propeller diameter="0.18" right="true">
+                <mesh filename="propeller.obj" scale="1.0"/>
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+                <material name="Neutral"/>
+                <look name="Black"/>
+            </propeller>
+            <rotor_dynamics type="zero_order"/>
+            <thrust_model type="quadratic">
+                <thrust_coeff forward="0.035" reverse="0.035"/>
+            </thrust_model>
+        </actuator>
+
+        <!-- Dual Forward LED Spotlights (5600K White) -->
+        <light name="HeadlightPort">
+            <specs radius="0.06" cone_angle="65.0" illuminance="6000.0"/>
+            <color temperature="5600.0"/>
+            <origin xyz="0.44 -0.32 -0.45" rpy="1.5708 0.0 1.5708"/>
+            <link name="Vehicle"/>
+        </light>
+
+        <light name="HeadlightStarboard">
+            <specs radius="0.06" cone_angle="65.0" illuminance="6000.0"/>
+            <color temperature="5600.0"/>
+            <origin xyz="0.44 0.32 -0.45" rpy="1.5708 0.0 1.5708"/>
+            <link name="Vehicle"/>
+        </light>
+
+        <!-- Sensors: Front Camera, Forward-Looking Sonar (FLS), Odometry -->
+        <sensor name="front_camera" type="camera" rate="15.0">
+            <link name="Vehicle"/>
+            <origin xyz="0.44 0.0 -0.45" rpy="1.5708 0.0 1.5708"/>
+            <specs resolution_x="640" resolution_y="480" horizontal_fov="75.0"/>
+            <ros_publisher topic="/girona500/camera"/>
+        </sensor>
+
+        <sensor name="front_sonar" type="fls" rate="10.0">
+            <link name="Vehicle"/>
+            <origin xyz="0.44 0.0 -0.15" rpy="1.309 0.0 1.5708"/>
+            <specs beams="256" bins="500" horizontal_fov="120.0" vertical_fov="30.0"/>
+            <settings range_min="0.5" range_max="18.0" gain="1.2"/>
+            <noise multiplicative="0.02" additive="0.03"/>
+            <display colormap="hot"/>
+            <ros_publisher topic="/girona500/fls"/>
+        </sensor>
+
+        <sensor name="odometry" type="odometry" rate="20.0">
+            <link name="Vehicle"/>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+            <ros_publisher topic="/girona500/odometry"/>
+        </sensor>
+
+        <ros_subscriber thrusters="/girona500/controller/thruster_setpoints"/>
+        <ros_publisher thrusters="/girona500/controller/thruster_states"/>
+
+        <!-- Spawn at start of Leg 1 road, 2.5 m above seabed -->
+        <world_transform xyz="0.0 0.0 7.5" rpy="0.0 0.0 0.0"/>
+    </robot>
+</scenario>
